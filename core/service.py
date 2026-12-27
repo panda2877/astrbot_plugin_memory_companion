@@ -27925,10 +27925,18 @@ class MemoryCompanionService(SummaryAdmissionMethods, SummaryStatusMethods):
             "你知道我",
             "我们说过",
             "还记不记得",
+            # 待办/代办类问句属于显式记忆请求，否则 self_timeline 槽里的待办、
+            # 承诺类记忆会被折叠成 tone 占位，模型只能回答「没有记录」。
+            "待办",
+            "代办",
+            "待办事项",
+            "任务清单",
             "remember",
             "previous",
             "lasttime",
             "asbefore",
+            "todo",
+            "to-do",
         )
         return any(marker in compact for marker in markers)
 

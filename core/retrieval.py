@@ -6123,6 +6123,11 @@ class RetrievalEngine:
             "上次",
             "当时",
             "那次",
+            # 待办/代办类问句也属于召回查询，否则待办记忆更容易被过滤掉。
+            "待办",
+            "代办",
+            "todo",
+            "to-do",
         )
         question_markers = (
             "为什么",
